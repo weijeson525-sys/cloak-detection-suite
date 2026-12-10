@@ -1,0 +1,4 @@
+# cloak-detection-suite 依赖（实验室 R5 venv 实测，Patchright 1.64.4）
+patchright==1.64.4
+greenlet==3.5.6
+pyee==14.0.0
