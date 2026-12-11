@@ -2,7 +2,7 @@
 
 大白话：这是一套给浏览器做“体检”的工具。七个体检项，跑一遍就知道这台机器的“浏览器 + 出口”到底能不能过反爬——每项过还是不过、用了几秒，全写进报告。
 
-来源：CloakBrowser 破壁实验室，2026-12-08 起 56 轮实测，当前版本 v53。实验室完整报告不在这个仓库，这里只放检测脚本本身。
+来源：CloakBrowser 破壁实验室，2026-12-08 起 57 轮实测，当前版本 v54。实验室完整报告不在这个仓库，这里只放检测脚本本身。
 
 ## 七站是什么
 
@@ -22,13 +22,13 @@
 # 先装依赖（Patchright 1.64.4 + 真 Chrome 158）
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 # Xvfb 跑 headed，两轮
-xvfb-run -a .venv/bin/python test_detection_v53.py --group v53
-xvfb-run -a .venv/bin/python test_detection_v53.py --group v53 --tag-suffix=-run2
+xvfb-run -a .venv/bin/python test_detection_v54.py --group v54
+xvfb-run -a .venv/bin/python test_detection_v54.py --group v54 --tag-suffix=-run2
 ```
 
-单站只跑一项：`--sites "Turnstile demo"`（注意站名是全名 `"Turnstile demo"`，写 `"Turnstile"` 会 0 站点空跑）。自测：`xvfb-run -a .venv/bin/python own_chromium_v53.py --selftest`。
+单站只跑一项：`--sites "Turnstile demo"`（注意站名是全名 `"Turnstile demo"`，写 `"Turnstile"` 会 0 站点空跑）。自测：`xvfb-run -a .venv/bin/python own_chromium_v54.py --selftest`。
 
-输出：每站 raw 文本 + `summary.json`，默认落在 `rounds/r56-own-version-v53/` 下（可用环境变量 `CLOAK_OUTROOT` 改）。
+输出：每站 raw 文本 + `summary.json`，默认落在 `rounds/r57-own-version-v54/` 下（可用环境变量 `CLOAK_OUTROOT` 改）。
 
 ## 结果怎么判
 
@@ -38,16 +38,16 @@ xvfb-run -a .venv/bin/python test_detection_v53.py --group v53 --tag-suffix=-run
 
 ## 版本号进位规则
 
-- 无实质改动也进一位版本号（v52 → v53），只为对照：own/test 两个文件的 diff 必须全是版本与轮次路径字符串，否则说明混入了行为改动。
+- 无实质改动也进一位版本号（v53 → v54），只为对照：own/test 两个文件的 diff 必须全是版本与轮次路径字符串，否则说明混入了行为改动。
 - 落地新版本前，先 grep 核对 `OUTROOT` / `CA_HOME` 里的轮次目录写的是新轮次。
-- `own_chromium_v53.py` 里 profile 常量仍叫 `PROFILE_V21`（历史名字），值是 `profile-v53`——wrapper 要设 `PROFILE_V21`，设 `PROFILE_V53` 会落空。
+- `own_chromium_v54.py` 里 profile 常量仍叫 `PROFILE_V21`（历史名字），值是 `profile-v54`——wrapper 要设 `PROFILE_V21`，设 `PROFILE_V54` 会落空。
 
 ## 路径与环境变量（导出版已改成可配）
 
 实验室原版写死了 `/home/hatch/...` 的绝对路径，导出版改成环境变量可配，不配就用默认值：
 
 - `CLOAK_LAB_ROOT`：实验室根目录（默认脚本所在目录）
-- `CLOAK_OUTROOT`：输出目录（默认 `rounds/r56-own-version-v53`）
+- `CLOAK_OUTROOT`：输出目录（默认 `rounds/r57-own-version-v54`）
 - `CHROMIUM_EXE`：Chromium 可执行文件（默认 `~/.cache/ms-playwright/chromium-1255/...`）
 - `CLOAK_HUMAN_DIR`：Cloak human 鼠标目录；不存在时自动回退本地 Bezier，不报错
 - 代理账密只从当次环境变量 `HTTPS_PROXY` 读，绝不写进文件
